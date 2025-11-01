@@ -1,0 +1,7 @@
+XLA_PYTHON_CLIENT_MEM_FRACTION=0.95 XLA_PYTHON_CLIENT_PREALLOCATE=false uv run scripts/train.py pick_up --exp-name=my_experiment --fsdp-devices 2 //训练代码
+
+uv run scripts/compute_norm_stats.py --config-name pick_up // 归一化
+
+uv run ./policy/openpi/examples/aloha_real/convert_aloha_data_to_lerobot.py \
+  --raw-dir ./grasp_the_tomato \
+  --repo-id name/addtest2  //转换
